@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>سولار | Solar Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;700;900&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="stars-container"></div>
+    <div class="nebula-red"></div>
+    <div class="nebula-blue"></div>
+    <div class="nebula-purple"></div>
+    <div class="app-container">
+        <div id="toast-container"></div>
+        <header class="game-header">
+            <div class="team-card team-red" id="score-red-container">
+                <div class="team-name">الفريق الأحمر</div>
+                <div class="score" id="score-red">0</div>
+                <div class="team-actions">
+                    <button class="power-up-btn" onclick="buyPowerUp('red')" id="power-red">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" width="16" height="16"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+                        تفعيل الميزة
+                    </button>
+                    <div class="active-power-tag red-tag" id="tag-red">ميزة الوقت نشطة</div>
+                    <div class="score-controls">
+                        <button onclick="adjustScore('red', 5)">+</button>
+                        <button onclick="adjustScore('red', -5)">-</button>
+                    </div>
+                </div>
+            </div>
+            <div class="game-info">
+                <div class="logo-area">
+                    <img src="imge/ima341ge.png" alt="SOLAR" class="logo-image">
+                    <div id="current-category" class="category-badge">اختيار التحدي...</div>
+                    <div class="round-controls">
+                        <div class="round-bet-display" id="round-bet-ui">قيمة الجولة: 0ن</div>
+                        <button id="trigger-auction" class="btn-auction-start">بدء مزاد الجولة</button>
+                    </div>
+                </div>
+                <div class="main-timer">
+                    <div class="timer-circle" id="timer-circle-ui">
+                        <svg>
+                            <circle cx="40" cy="40" r="38"></circle>
+                            <circle id="timer-progress" cx="40" cy="40" r="38"></circle>
+                        </svg>
+                        <span id="timer-text">10</span>
+                    </div>
+                </div>
+            </div>
+            <div class="team-card team-blue" id="score-blue-container">
+                <div class="team-name">الفريق الأزرق</div>
+                <div class="score" id="score-blue">0</div>
+                <div class="team-actions">
+                    <button class="power-up-btn" onclick="buyPowerUp('blue')" id="power-blue">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" width="16" height="16"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+                        تفعيل الميزة
+                    </button>
+                    <div class="active-power-tag blue-tag" id="tag-blue">ميزة الوقت نشطة</div>
+                    <div class="score-controls">
+                        <button onclick="adjustScore('blue', 5)">+</button>
+                        <button onclick="adjustScore('blue', -5)">-</button>
+                    </div>
+                </div>
+            </div>
+        </header>
+        <div class="board-wrapper">
+            <main class="game-board" id="grid">
+                <div class="grid-item" data-index="0"></div>
+                <div class="grid-item" data-index="1"></div>
+                <div class="grid-item" data-index="2"></div>
+                <div class="grid-item" data-index="3"></div>
+                <div class="grid-item" data-index="4"></div>
+                <div class="grid-item" data-index="5"></div>
+                <div class="grid-item" data-index="6"></div>
+                <div class="grid-item" data-index="7"></div>
+                <div class="grid-item" data-index="8"></div>
+            </main>
+        </div>
+        <div class="modal" id="question-modal">
+            <div class="modal-content">
+                <div id="betting-phase" class="phase-container">
+                    <div class="auction-header">
+                        <span class="auction-label">بداية جولة جديدة</span>
+                        <h2>رهان الجولة كاملة؟</h2>
+                    </div>
+                    <div class="bet-input-area">
+                        <div class="input-wrapper">
+                            <input type="number" id="bet-amount" value="10" min="0">
+                            <span class="pts-label">نقطة</span>
+                        </div>
+                        <button id="confirm-bet" class="btn-reveal">اعتماد الرهان</button>
+                    </div>
+                </div>
+                <div id="question-phase" class="phase-container">
+                    <div class="modal-header">
+                        <div class="modal-cat-group">
+                            <span id="modal-category" class="cat-label">التصنيف</span>
+                            <div class="modal-timer" id="modal-mini-timer">10</div>
+                        </div>
+                        <div id="turn-indicator-modal" class="turn-badge">دور الفريق الأحمر</div>
+                    </div>
+                    <div class="question-container">
+                        <p id="question-text">السؤال سيظهر هنا...</p>
+                        <div id="answer-area" class="answer-hidden">
+                            <span class="answer-label">الإجابة:</span>
+                            <span id="answer-text">...</span>
+                        </div>
+                        <div class="modal-buttons">
+                            <button id="reveal-answer-btn" class="btn-reveal-ans">كشف الإجابة</button>
+                            <button id="another-question-btn" class="btn-reveal-ans secondary">سؤال آخر</button>
+                        </div>
+                    </div>
+                    <div class="host-actions">
+                        <button class="btn-correct" id="mark-correct">إجابة صحيحة</button>
+                        <button class="btn-wrong" id="mark-wrong">إجابة خاطئة</button>
+                        <button class="btn-next" id="next-question">سؤال جديد</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="setup-screen active" id="setup-screen">
+            <div class="setup-content">
+                <img src="imge/ima341ge.png" alt="SOLAR" class="main-logo-image">
+                <div class="setup-actions">
+                    <button id="start-game" class="btn-primary">بدء المسابقة</button>
+                    <button id="reset-scores" class="btn-secondary">تصفير السجل</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="questions.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
